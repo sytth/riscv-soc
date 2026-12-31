@@ -3,9 +3,8 @@
 - **檔案位置**：[branch_predictor.v](../rtl/core/branch_predictor.v)
 - **架構類型**：**BTB（Branch Target Buffer） + 2-bit Saturating Counter（PHT）**
 - **預設容量**：`ENTRIES = 64`（`INDEX_W = 6`，可直接透過參數調整）
-- **單元測試**：[tb_branch_predictor.v](../tb/tb_branch_predictor.v)
 
----
+
 
 ## 1. 介面訊號定義
 
@@ -21,7 +20,7 @@
 | `ex_actual_taken` | Input | 1 | EX (`ex_stage.v`) | EX 階段算出的真實跳轉結果 |
 | `ex_actual_target` | Input | 32 | EX (`ex_stage.v`) | EX 階段算出的真實目標位址 |
 
----
+
 
 ## 2. 內部資料結構與索引方式
 
@@ -39,7 +38,7 @@
 - `btb_target[0:63]`（32-bit）：該分支指令上次實際跳轉的目標位址。
 - `pht_state[0:63]`（2-bit）：2-bit 飽和計數器，重置初值為 **`2'b01`（Weakly Not Taken）**。
 
----
+
 
 ## 3. 預測與更新邏輯
 
@@ -81,7 +80,7 @@ stateDiagram-v2
   - 若已命中（`ex_tag_match`），則飽和遞減（下限 `2'b00`）。
   - 若為新 entry（`!ex_tag_match`），則寫入 tag/target 並設為 `2'b01`（Weak Not Taken）。
 
----
+
 
 ## 4. 與 CPU Pipeline 的整合細節
 
@@ -96,7 +95,7 @@ stateDiagram-v2
 5. **APB Stall 遮罩**：
    - `ex_update_en = (ex_is_branch || ex_is_jal) && (!apb_stall)`，確保 `PREADY == 0` 凍結管線期間不會重複更新 PHT。
 
----
+
 
 ## 5. 驗證方法與結果
 
