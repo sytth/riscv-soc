@@ -3,7 +3,6 @@
 這是一個以純 Verilog-2001 撰寫的精簡型、可直接模擬的 RISC-V 系統單晶片（SoC）。
 架構包含 5 階管線化（5-stage pipelined）RV32I CPU 核心、BTB + 2-bit 分支預測器（Branch Predictor）、AMBA APB 匯流排子系統，以及採記憶體映射（memory-mapped）的 GPIO 與 Timer 周邊模組（已完成 Vivado `xsim` 與 Icarus Verilog 模擬驗證）。
 
----
 
 ## Features
 
@@ -25,7 +24,6 @@
 - **Timer (`timer_ctrl.v` + `apb_timer_wrapper.v`)**：One-shot / Auto-reload 模式、32-bit Prescaler、W1C Timeout Flag 與 `timer_irq` 輸出
 - 兩組 APB Slave Wrapper 皆支援參數化 `WAIT_STATES`，可直接驗證 `PREADY == 0` 的 Pipeline Stall 行為
 
----
 
 ## System Architecture
 
@@ -64,7 +62,6 @@
 +--------------------------------------------------------------------------+
 ```
 
----
 
 ## Memory Map
 
@@ -95,7 +92,6 @@
 | `0x0C` | `TIMER_PRESCALE` | R/W | `0x0000_0000` | 預除頻值（每 `PRESCALE + 1` 個 cycle 遞增一次） |
 | `0x10` | `TIMER_STATUS` | R/W1C | `0x0000_0000` | `[0]` Timeout Flag（寫 `1` 清除） |
 
----
 
 ## Repository Structure
 
@@ -125,7 +121,6 @@ riscv-soc/
     └── run_vivado.tcl               # Vivado 自動建案與模擬腳本
 ```
 
----
 
 ## Simulation & Verification
 
